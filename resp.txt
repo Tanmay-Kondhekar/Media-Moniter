@@ -1,0 +1,45 @@
+Let me build this entire project now. I'll create all backend files, then a polished React frontend artifact.Now let's create the React frontend:Now create the README and then zip everything:Now let me render a live preview of the dashboard:Your **Media Monitor** prototype is fully built and ready. Here's what's inside:
+
+---
+
+## 📦 What you got
+
+**19 files** across a complete full-stack app:
+
+| Layer | File | Purpose |
+|---|---|---|
+| Backend | `main.py` | FastAPI app — all API routes, APScheduler |
+| Backend | `database.py` | SQLAlchemy ORM + SQLite (auto-creates tables) |
+| Backend | `nlp_pipeline.py` | Full NLP: clean → tokenise → VADER → keywords |
+| Backend | `scrapers/rss_scraper.py` | Google News + Reuters/BBC/TechCrunch/HN |
+| Backend | `scrapers/reddit_scraper.py` | Reddit public JSON API (no auth needed) |
+| Frontend | `Dashboard.jsx` | Charts, stat cards, sentiment gauge |
+| Frontend | `MentionsTable.jsx` | Paginated, filterable mentions table |
+| Frontend | `WordCloud.jsx` | Keyword frequency visualiser |
+| Frontend | `Sidebar.jsx` | Company management + quick-add |
+
+---
+
+## ⚡ To run it
+
+**Backend:**
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm install && npm start
+```
+
+Then open `http://localhost:3000`, add **Microsoft** (or any company), hit **↻ Scrape Now**, and watch the dashboard populate in ~30 seconds.
+
+---
+
+## 🧠 NLP highlights (for your uni demo)
+
+The `nlp_pipeline.py` is the academic heart — it documents every step: regex cleaning → NLTK tokenisation + stopword removal → **VADER compound scoring** (with the Hutto & Gilbert 2014 threshold references) → frequency-based keyword extraction. Easy to swap in spaCy, KeyBERT, or a HuggingFace model later.

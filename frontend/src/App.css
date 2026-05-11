@@ -1,0 +1,66 @@
+/* App layout */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 56px);
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--bg-primary);
+}
+
+/* Notification toast */
+.notification {
+  position: fixed;
+  top: 64px;
+  right: 20px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  animation: fadeIn 0.2s ease both;
+  max-width: 380px;
+}
+.notification-success { background: rgba(0,230,118,0.15); border: 1px solid var(--positive); color: var(--positive); }
+.notification-error   { background: rgba(255,59,92,0.15);  border: 1px solid var(--negative); color: var(--negative); }
+.notification-info    { background: rgba(0,212,255,0.12);  border: 1px solid var(--accent-cyan); color: var(--accent-cyan); }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+.empty-icon {
+  font-size: 64px;
+  color: var(--text-dim);
+  line-height: 1;
+  animation: pulse 2s infinite;
+}
+.empty-state h2 {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-primary);
+}
+.empty-state p {
+  font-size: 14px;
+  max-width: 400px;
+  line-height: 1.7;
+}
